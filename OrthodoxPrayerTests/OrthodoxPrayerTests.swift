@@ -9,28 +9,58 @@ import XCTest
 @testable import OrthodoxPrayer
 
 final class OrthodoxPrayerTests: XCTestCase {
+    private let fileManager = FileManager.default
 
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+    func testPrayersJsonDecodesAndContainsItems() throws {
+        let prayers = try decodePrayersJson(named: "Prayers")
+        XCTAssertFalse(prayers.isEmpty)
+        XCTAssertGreaterThanOrEqual(prayers.count, 20)
     }
 
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+    func testSickPrayersJsonDecodesAndContainsItems() throws {
+        let prayers = try decodePrayersJson(named: "SickPrayers")
+        XCTAssertFalse(prayers.isEmpty)
+        XCTAssertGreaterThanOrEqual(prayers.count, 3)
     }
 
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
+    func testPrayerTextFormatterReplacesValuesAndFallbacks() {
+        let formatter = PrayerTextFormatter(replacements: [
+            "{{spiritual_father}}": "о. Іван",
+            "{{parents}}": "(імена)",
+            "{{sick_person}}": "Петро"
+        ])
+
+        let source = "За {{spiritual_father}}, {{parents}} і {{sick_person}}."
+        let result = formatter.format(source)
+
+        XCTAssertEqual(result, "За о. Іван, (імена) і Петро.")
     }
 
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
+    private func decodePrayersJson(named name: String) throws -> [PrayerItem] {
+        let repoRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let jsonURL = repoRoot
+            .appendingPathComponent("OrthodoxPrayer")
+            .appendingPathComponent("\(name).json")
+
+        XCTAssertTrue(fileManager.fileExists(atPath: jsonURL.path), "Missing JSON at \(jsonURL.path)")
+
+        let data = try Data(contentsOf: jsonURL)
+        return try JSONDecoder().decode([PrayerItem].self, from: data)
+    }
+
+    func testFontSizeRangeStaysWithinBounds() {
+        var fontSize = 18.0
+
+        for _ in 0..<100 {
+            if fontSize < 36 { fontSize += 1 }
         }
-    }
+        XCTAssertEqual(fontSize, 36)
 
+        for _ in 0..<100 {
+            if fontSize > 14 { fontSize -= 1 }
+        }
+        XCTAssertEqual(fontSize, 14)
+    }
 }

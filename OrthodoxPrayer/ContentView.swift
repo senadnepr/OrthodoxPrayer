@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @AppStorage("appTheme") private var appTheme: AppTheme = .system
+    @AppStorage(AppStorageKeys.appTheme) private var appTheme: AppTheme = .system
     
     var body: some View {
         NavigationStack {

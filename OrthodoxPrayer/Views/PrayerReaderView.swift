@@ -5,23 +5,42 @@ struct PrayerReaderView: View {
     let fileName: String
     let title: String
     
-    @AppStorage("fontSize") private var fontSize: Double = 18.0
+    @AppStorage(AppStorageKeys.fontSize) private var fontSize: Double = 18.0
     @State private var prayers: [PrayerItem] = []
+    @State private var loadState: LoadState = .idle
     @Environment(\.dismiss) private var dismiss
     
     var body: some View {
-        // Текст молитов з LazyVStack для оптимізації
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 24) {
-                ForEach(prayers) { prayer in
-                    PrayerSection(
-                        title: prayer.title,
-                        text: applyPlaceholders(prayer.text),
-                        fontSize: fontSize
-                    )
+        Group {
+            switch loadState {
+            case .idle, .loading:
+                ProgressView("Завантаження...")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+            case .loaded:
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 24) {
+                        let formatter = PrayerTextFormatter.fromUserDefaults()
+                        ForEach(prayers) { prayer in
+                            PrayerSection(
+                                title: prayer.title,
+                                text: formatter.format(prayer.text),
+                                fontSize: fontSize
+                            )
+                        }
+                    }
+                    .padding()
+                }
+            case .failed(let message):
+                ContentUnavailableView {
+                    Label("Не вдалося завантажити молитви", systemImage: "exclamationmark.triangle")
+                } description: {
+                    Text(message)
+                } actions: {
+                    Button("Спробувати ще раз") {
+                        Task { await loadPrayers() }
+                    }
                 }
             }
-            .padding()
         }
         .background(Color(UIColor.systemGroupedBackground))
         .navigationTitle(title)
@@ -56,43 +75,42 @@ struct PrayerReaderView: View {
                 .disabled(fontSize >= 36)
             }
         }
-        .onAppear(perform: loadPrayers)
-    }
-    
-    // Заміна плейсхолдерів на імена користувача
-    private func applyPlaceholders(_ text: String) -> String {
-        let placeholders: [(key: String, storageKey: String, fallback: String)] = [
-            ("{{spiritual_father}}", "spiritualFather", "(ім\u{2019}я)"),
-            ("{{parents}}", "parents", "(імена)"),
-            ("{{relatives}}", "relatives", "(імена)"),
-            ("{{deceased_relatives}}", "deceasedRelatives", "(імена батьків та родичів)"),
-            ("{{sick_person}}", "sickPerson", "(ім\u{2019}я)")
-        ]
-        
-        var result = text
-        for placeholder in placeholders {
-            let value = UserDefaults.standard.string(forKey: placeholder.storageKey) ?? ""
-            let replacement = value.isEmpty ? placeholder.fallback : value
-            result = result.replacingOccurrences(of: placeholder.key, with: replacement)
+        .task(id: fileName) {
+            await loadPrayers()
         }
-        return result
+        .enableSwipeBackGesture()
     }
-    
+
     // Функція для завантаження молитов з JSON
-    private func loadPrayers() {
+    @MainActor
+    private func loadPrayers() async {
+        loadState = .loading
+
         guard let url = Bundle.main.url(forResource: fileName, withExtension: "json") else {
-            print("Не знайдено файл \(fileName).json")
+            loadState = .failed("Не знайдено файл \(fileName).json")
             return
         }
-        
+
         do {
-            let data = try Data(contentsOf: url)
-            let decoder = JSONDecoder()
-            prayers = try decoder.decode([PrayerItem].self, from: data)
+            let loadedPrayers = try await Task.detached(priority: .userInitiated) { () throws -> [PrayerItem] in
+                let data = try Data(contentsOf: url)
+                let decoder = JSONDecoder()
+                return try decoder.decode([PrayerItem].self, from: data)
+            }.value
+
+            prayers = loadedPrayers
+            loadState = .loaded
         } catch {
-            print("Помилка декодування \(fileName).json: \(error)")
+            loadState = .failed("Помилка декодування \(fileName).json: \(error.localizedDescription)")
         }
     }
+}
+
+private enum LoadState: Equatable {
+    case idle
+    case loading
+    case loaded
+    case failed(String)
 }
 
 // Компонент для відображення однієї молитви

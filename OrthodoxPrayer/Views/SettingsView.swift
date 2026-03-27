@@ -2,11 +2,11 @@ import SwiftUI
 
 // Екран налаштувань для введення імен
 struct SettingsView: View {
-    @AppStorage("spiritualFather") private var spiritualFather: String = ""
-    @AppStorage("parents") private var parents: String = ""
-    @AppStorage("relatives") private var relatives: String = ""
-    @AppStorage("deceasedRelatives") private var deceasedRelatives: String = ""
-    @AppStorage("sickPerson") private var sickPerson: String = ""
+    @AppStorage(AppStorageKeys.spiritualFather) private var spiritualFather: String = ""
+    @AppStorage(AppStorageKeys.parents) private var parents: String = ""
+    @AppStorage(AppStorageKeys.relatives) private var relatives: String = ""
+    @AppStorage(AppStorageKeys.deceasedRelatives) private var deceasedRelatives: String = ""
+    @AppStorage(AppStorageKeys.sickPerson) private var sickPerson: String = ""
     @Environment(\.dismiss) private var dismiss
     
     var body: some View {
@@ -56,5 +56,6 @@ struct SettingsView: View {
                 }
             }
         }
+        .enableSwipeBackGesture()
     }
 }
