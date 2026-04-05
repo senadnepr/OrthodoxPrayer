@@ -9,20 +9,51 @@ struct SettingsView: View {
     @AppStorage(AppStorageKeys.sickPerson) private var sickPerson: String = ""
     @Environment(\.dismiss) private var dismiss
     
+    @State private var localSickPersons: [String] = []
+    
     var body: some View {
         Form {
-            Section(header: Text("Пом\u{2019}янник: Про живих")) {
-                TextField("Духовний отець", text: $spiritualFather)
-                TextField("Батьки", text: $parents)
-                TextField("Родичі", text: $relatives)
+            Section(
+                header: Text("Пом\u{2019}янник: Про живих"),
+                footer: Text("Імена підставлятимуться в текст молитви. Змінюйте закінчення імені відповідно до молитви (напр. \"отця Іоана\", \"батьків Івана та Марію\").")
+            ) {
+                TextField("Духовний отець (кого?)", text: $spiritualFather)
+                TextField("Батьки (кого?)", text: $parents)
+                TextField("Родичі (кого?)", text: $relatives)
             }
             
             Section(header: Text("Пом\u{2019}янник: Про померлих")) {
-                TextField("Імена батьків та родичів", text: $deceasedRelatives)
+                TextField("Імена спочилих (кого?)", text: $deceasedRelatives)
             }
             
             Section(header: Text("Молитви за хворих")) {
-                TextField("Ім\u{2019}я хворого", text: $sickPerson)
+                ForEach($localSickPersons.indices, id: \.self) { index in
+                    HStack {
+                        TextField("Кого?, Кому? (напр. Івана, Івану)", text: $localSickPersons[index])
+                            .onChange(of: localSickPersons[index]) { _ in saveSickPersons() }
+                        
+                        Button {
+                            localSickPersons.remove(at: index)
+                            saveSickPersons()
+                            if localSickPersons.isEmpty {
+                                localSickPersons.append("")
+                            }
+                        } label: {
+                            Image(systemName: "minus.circle.fill")
+                                .foregroundColor(.red)
+                        }
+                    }
+                }
+                
+                Button {
+                    localSickPersons.append("")
+                } label: {
+                    HStack {
+                        Image(systemName: "plus.circle.fill")
+                            .foregroundColor(.green)
+                        Text("Додати хворого")
+                    }
+                }
             }
             
             if !spiritualFather.isEmpty || !parents.isEmpty || !relatives.isEmpty || !deceasedRelatives.isEmpty || !sickPerson.isEmpty {
@@ -33,6 +64,7 @@ struct SettingsView: View {
                         relatives = ""
                         deceasedRelatives = ""
                         sickPerson = ""
+                        localSickPersons = [""]
                     } label: {
                         HStack {
                             Spacer()
@@ -56,6 +88,14 @@ struct SettingsView: View {
                 }
             }
         }
+        .onAppear {
+            let parts = sickPerson.split(separator: "|", omittingEmptySubsequences: true).map(String.init)
+            localSickPersons = parts.isEmpty ? [""] : parts
+        }
         .enableSwipeBackGesture()
+    }
+    
+    private func saveSickPersons() {
+        sickPerson = localSickPersons.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.joined(separator: "|")
     }
 }

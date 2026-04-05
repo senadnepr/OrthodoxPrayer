@@ -19,11 +19,10 @@ struct PrayerReaderView: View {
             case .loaded:
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 24) {
-                        let formatter = PrayerTextFormatter.fromUserDefaults()
                         ForEach(prayers) { prayer in
                             PrayerSection(
                                 title: prayer.title,
-                                text: formatter.format(prayer.text),
+                                text: prayer.text,
                                 fontSize: fontSize
                             )
                         }
@@ -92,10 +91,40 @@ struct PrayerReaderView: View {
         }
 
         do {
-            let loadedPrayers = try await Task.detached(priority: .userInitiated) { () throws -> [PrayerItem] in
+            let loadedPrayers = try await Task.detached(priority: .userInitiated) { [fileName] () throws -> [PrayerItem] in
                 let data = try Data(contentsOf: url)
                 let decoder = JSONDecoder()
-                return try decoder.decode([PrayerItem].self, from: data)
+                let baseItems = try decoder.decode([PrayerItem].self, from: data)
+                
+                if fileName == "SickPrayers" {
+                    let sickPersonRaw = UserDefaults.standard.string(forKey: AppStorageKeys.sickPerson) ?? ""
+                    let parts = sickPersonRaw.split(separator: "|", omittingEmptySubsequences: true).map(String.init)
+                    let sickPersons = parts.isEmpty ? [""] : parts
+                    
+                    var duplicatedPrayers: [PrayerItem] = []
+                    for (index, personRaw) in sickPersons.enumerated() {
+                        let formatter = PrayerTextFormatter.fromUserDefaults(sickPersonOverride: personRaw)
+                        for prayer in baseItems {
+                            let formattedText = formatter.format(prayer.text)
+                            let item = PrayerItem(
+                                id: "\(prayer.id)_person_\(index)",
+                                title: prayer.title,
+                                text: formattedText
+                            )
+                            duplicatedPrayers.append(item)
+                        }
+                    }
+                    return duplicatedPrayers
+                } else {
+                    let formatter = PrayerTextFormatter.fromUserDefaults()
+                    return baseItems.map { prayer in
+                        PrayerItem(
+                            id: prayer.id,
+                            title: prayer.title,
+                            text: formatter.format(prayer.text)
+                        )
+                    }
+                }
             }.value
 
             prayers = loadedPrayers
