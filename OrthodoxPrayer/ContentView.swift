@@ -35,6 +35,17 @@ struct ContentView: View {
                         }
                         .padding(.vertical, 8)
                     }
+                    
+                    NavigationLink(destination: PrayerReaderView(fileName: "EveningPrayers", title: "Вечірні молитви")) {
+                        HStack {
+                            Image(systemName: "book.closed.fill")
+                                .foregroundColor(.brown)
+                                .frame(width: 32)
+                            Text("Вечірні молитви")
+                                .font(.headline)
+                        }
+                        .padding(.vertical, 8)
+                    }
                 }
                 
                 Section {

@@ -7,12 +7,17 @@ struct SettingsView: View {
     @AppStorage(AppStorageKeys.relatives) private var relatives: String = ""
     @AppStorage(AppStorageKeys.deceasedRelatives) private var deceasedRelatives: String = ""
     @AppStorage(AppStorageKeys.sickPerson) private var sickPerson: String = ""
+    @AppStorage(AppStorageKeys.patronSaint) private var patronSaint: String = ""
     @Environment(\.dismiss) private var dismiss
     
     @State private var localSickPersons: [String] = []
     
     var body: some View {
         Form {
+            Section(header: Text("Особисті молитви")) {
+                TextField("Ваш святий покровитель (кому?)", text: $patronSaint)
+            }
+            
             Section(
                 header: Text("Пом\u{2019}янник: Про живих"),
                 footer: Text("Імена підставлятимуться в текст молитви. Змінюйте закінчення імені відповідно до молитви (напр. \"отця Іоана\", \"батьків Івана та Марію\").")
@@ -56,9 +61,10 @@ struct SettingsView: View {
                 }
             }
             
-            if !spiritualFather.isEmpty || !parents.isEmpty || !relatives.isEmpty || !deceasedRelatives.isEmpty || !sickPerson.isEmpty {
+            if !patronSaint.isEmpty || !spiritualFather.isEmpty || !parents.isEmpty || !relatives.isEmpty || !deceasedRelatives.isEmpty || !sickPerson.isEmpty {
                 Section {
                     Button(role: .destructive) {
+                        patronSaint = ""
                         spiritualFather = ""
                         parents = ""
                         relatives = ""

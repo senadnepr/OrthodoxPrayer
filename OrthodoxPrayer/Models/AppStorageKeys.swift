@@ -8,4 +8,5 @@ enum AppStorageKeys {
     static let relatives = "relatives"
     static let deceasedRelatives = "deceasedRelatives"
     static let sickPerson = "sickPerson"
+    static let patronSaint = "patronSaint"
 }

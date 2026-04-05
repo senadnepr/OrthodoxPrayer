@@ -7,14 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		6DA001B02F6C840000D01322 /* AppStorageKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DA001A02F6C840000D01322 /* AppStorageKeys.swift */; };
-		6DA001B12F6C840000D01322 /* PrayerTextFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DA001A12F6C840000D01322 /* PrayerTextFormatter.swift */; };
-		6DA001B22F6C840000D01322 /* SwipeBackGestureModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DA001A22F6C840000D01322 /* SwipeBackGestureModifier.swift */; };
 		6D09DA712F6C827900D01322 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D09DA6F2F6C827900D01322 /* SettingsView.swift */; };
 		6D09DA722F6C827900D01322 /* PrayerReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D09DA702F6C827900D01322 /* PrayerReaderView.swift */; };
 		6D09DA762F6C828F00D01322 /* PrayerItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D09DA742F6C828F00D01322 /* PrayerItem.swift */; };
 		6D09DA772F6C828F00D01322 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D09DA752F6C828F00D01322 /* AppTheme.swift */; };
 		6D0C4EB02F50F16900202E6F /* SickPrayers.json in Resources */ = {isa = PBXBuildFile; fileRef = 6D0C4EAF2F50F16900202E6F /* SickPrayers.json */; };
+		6DA001B02F6C840000D01322 /* AppStorageKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DA001A02F6C840000D01322 /* AppStorageKeys.swift */; };
+		6DA001B12F6C840000D01322 /* PrayerTextFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DA001A12F6C840000D01322 /* PrayerTextFormatter.swift */; };
+		6DA001B22F6C840000D01322 /* SwipeBackGestureModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DA001A22F6C840000D01322 /* SwipeBackGestureModifier.swift */; };
+		6DB983802F82FEA6001488E4 /* EveningPrayers.json in Resources */ = {isa = PBXBuildFile; fileRef = 6DB9837F2F82FEA6001488E4 /* EveningPrayers.json */; };
 		6DEDE51F2F50D7E0009E89AE /* OrthodoxPrayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DEDE51E2F50D7E0009E89AE /* OrthodoxPrayerApp.swift */; };
 		6DEDE5212F50D7E0009E89AE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DEDE5202F50D7E0009E89AE /* ContentView.swift */; };
 		6DEDE5232F50D7FC009E89AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6DEDE5222F50D7FC009E89AE /* Assets.xcassets */; };
@@ -43,14 +44,15 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		6DA001A02F6C840000D01322 /* AppStorageKeys.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppStorageKeys.swift; sourceTree = "<group>"; };
-		6DA001A12F6C840000D01322 /* PrayerTextFormatter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PrayerTextFormatter.swift; sourceTree = "<group>"; };
-		6DA001A22F6C840000D01322 /* SwipeBackGestureModifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwipeBackGestureModifier.swift; sourceTree = "<group>"; };
 		6D09DA6F2F6C827900D01322 /* SettingsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		6D09DA702F6C827900D01322 /* PrayerReaderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PrayerReaderView.swift; sourceTree = "<group>"; };
 		6D09DA742F6C828F00D01322 /* PrayerItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PrayerItem.swift; sourceTree = "<group>"; };
 		6D09DA752F6C828F00D01322 /* AppTheme.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		6D0C4EAF2F50F16900202E6F /* SickPrayers.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = SickPrayers.json; sourceTree = "<group>"; };
+		6DA001A02F6C840000D01322 /* AppStorageKeys.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppStorageKeys.swift; sourceTree = "<group>"; };
+		6DA001A12F6C840000D01322 /* PrayerTextFormatter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PrayerTextFormatter.swift; sourceTree = "<group>"; };
+		6DA001A22F6C840000D01322 /* SwipeBackGestureModifier.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwipeBackGestureModifier.swift; sourceTree = "<group>"; };
+		6DB9837F2F82FEA6001488E4 /* EveningPrayers.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = EveningPrayers.json; sourceTree = "<group>"; };
 		6DEDE51B2F50D7E0009E89AE /* OrthodoxPrayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OrthodoxPrayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6DEDE51E2F50D7E0009E89AE /* OrthodoxPrayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrthodoxPrayerApp.swift; sourceTree = "<group>"; };
 		6DEDE5202F50D7E0009E89AE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -133,6 +135,7 @@
 		6DEDE51D2F50D7E0009E89AE /* OrthodoxPrayer */ = {
 			isa = PBXGroup;
 			children = (
+				6DB9837F2F82FEA6001488E4 /* EveningPrayers.json */,
 				6D09DA732F6C828F00D01322 /* Models */,
 				6D09DA6E2F6C827900D01322 /* Views */,
 				6DEDE51E2F50D7E0009E89AE /* OrthodoxPrayerApp.swift */,
@@ -274,6 +277,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6DB983802F82FEA6001488E4 /* EveningPrayers.json in Resources */,
 				6D0C4EB02F50F16900202E6F /* SickPrayers.json in Resources */,
 				6DEDE5262F50D7FC009E89AE /* Preview Assets.xcassets in Resources */,
 				6DEDE5492F50DE55009E89AE /* Prayers.json in Resources */,

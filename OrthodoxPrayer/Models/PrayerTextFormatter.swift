@@ -20,7 +20,8 @@ struct PrayerTextFormatter {
             ("{{spiritual_father}}", AppStorageKeys.spiritualFather, "(ім'я)"),
             ("{{parents}}", AppStorageKeys.parents, "(імена)"),
             ("{{relatives}}", AppStorageKeys.relatives, "(імена)"),
-            ("{{deceased_relatives}}", AppStorageKeys.deceasedRelatives, "(імена батьків та родичів)")
+            ("{{deceased_relatives}}", AppStorageKeys.deceasedRelatives, "(імена батьків та родичів)"),
+            ("{{patron_saint}}", AppStorageKeys.patronSaint, "(ім'я святого)")
         ]
 
         var replacements: [String: String] = [:]
